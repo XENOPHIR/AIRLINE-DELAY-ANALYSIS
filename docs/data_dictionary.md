@@ -83,3 +83,16 @@ Found by profiling the raw file. The file itself is not changed; the rules are a
 - Since 2018 BTS also publishes branded codeshare partners, such as Piedmont, Horizon and GoJet. That is why the file has up to 26 airlines per year, not only the 17 largest reporting ones.
 - AA, AS, DL, HA and UA are named "... Network" in the file, but their numbers are the airline's own flights: American had 947 thousand arrivals in 2019. Regional partners such as Envoy Air and SkyWest are separate rows, so no flight is counted twice.
 - Six airlines stopped reporting during the period: Peninsula Airways (KS, last month October 2019), Trans States (AX) and Compass (CP, April 2020), ExpressJet (EV, September 2020), Empire (EM, January 2021) and Air Wisconsin (ZW, April 2025).
+
+## Targets file
+
+- **File:** `data/targets/airline_targets.xlsx`. Sheet `Targets` holds the Excel table `Targets`; sheet `About` explains the rule.
+- **Grain:** one row per airline, 26 rows. The same target applies to every year.
+- **Rule:** 80% of flights on time for every airline. An airline that was above 80% in 2019 gets its own 2019 on-time rate, rounded to a whole percent: Hawaiian 88%, Delta 85%, Empire and Horizon 82%, Endeavor and Compass 81%.
+- **Status:** illustrative values made for this project, not official targets of the airlines.
+
+| Column | Type | Description |
+| --- | --- | --- |
+| `carrier` | Text, 2 characters | Airline code, the key to the BTS data |
+| `airline` | Text | Latest airline name in the BTS data |
+| `on_time_target` | Decimal | Target share of on-time flights, for example 0.80 = 80% |
