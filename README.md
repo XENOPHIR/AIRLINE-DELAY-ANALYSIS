@@ -27,3 +27,4 @@ The report answers five questions:
 - **Size:** 161,415 rows; one row = one airline at one arrival airport in one month.
 - **Raw files:** `data/raw/`, kept exactly as downloaded.
 - **Columns, definitions and known issues:** [docs/data_dictionary.md](docs/data_dictionary.md).
+- **Targets:** `data/targets/airline_targets.xlsx`, illustrative on-time targets: 80% for every airline, or its own 2019 level if that was higher.
