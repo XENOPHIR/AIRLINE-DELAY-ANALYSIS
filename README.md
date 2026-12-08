@@ -28,3 +28,21 @@ The report answers five questions:
 - **Raw files:** `data/raw/`, kept exactly as downloaded.
 - **Columns, definitions and known issues:** [docs/data_dictionary.md](docs/data_dictionary.md).
 - **Targets:** `data/targets/airline_targets.xlsx`, illustrative on-time targets: 80% for every airline, or its own 2019 level if that was higher.
+
+## Database
+
+SQL Server database `AIRLINE_DELAY_DW` with two layers:
+
+- `raw`: the BTS file exactly as downloaded (`raw.delay_cause`, every column as text).
+- `dw`: the clean star schema that Power BI reads: `fact_delay` (one row per airline, airport and month) with the dimensions `dim_date`, `dim_airline` and `dim_airport`.
+
+To rebuild it, run the scripts in `sql/` in order:
+
+| Script | What it does |
+| --- | --- |
+| `01_create_database.sql` | Creates the database and the `raw` and `dw` schemas |
+| `02_create_raw_tables.sql` | Creates the raw table |
+| `03_load_raw_data.sql` | Loads the CSV with BULK INSERT (change the file path first) |
+| `04_create_dw_tables.sql` | Creates the star schema tables with keys |
+| `05_load_dw_tables.sql` | Fills the star schema from the raw layer with the rules from the data dictionary |
+| `06_quality_checks.sql` | Compares totals between the layers and runs data tests; every row must show OK |

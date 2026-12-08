@@ -74,7 +74,7 @@ Found by profiling the raw file. The file itself is not changed; the rules are a
 | --- | --- | --- |
 | A row has an airline, an airport and a month but no numbers at all; mostly 2020 | 294 | Remove |
 | `arr_del15` is empty although the row has flights; all its cause counts and minutes are 0 | 243 | Treat as 0 |
-| `arr_delay` differs from the sum of the five cause minutes, by up to 1,633 minutes (Southwest, November 2025) | 20 | Keep. Cause shares are calculated from the five cause columns, so they are not affected |
+| `arr_delay` differs from the sum of the five cause minutes by more than one minute, by up to 1,633 minutes. 12 of the rows are Southwest in September–November 2025, the rest are single rows of Frontier, United, Delta, CommuteAir and Air Wisconsin; 6,270 minutes in total, 0.001% of all delay minutes | 20 | Keep. Cause shares are calculated from the five cause columns, so they are not affected |
 | One airline code has two names over time (C5, EV) | 2 codes | Use the latest name |
 | One airport code has different names over time | 33 airports | Use the latest name |
 
