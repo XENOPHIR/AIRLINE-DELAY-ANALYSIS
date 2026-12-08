@@ -19,3 +19,11 @@ The report answers five questions:
 3. **Causes.** What causes delays, and what share of delay minutes is within the airline's control?
 4. **Airports.** Which airports have the highest delay rates, and is it only the busiest ones?
 5. **Seasonality.** In which months are delays and cancellations most frequent?
+
+## Data
+
+- **Source:** Bureau of Transportation Statistics (BTS), [Airline On-Time Statistics and Delay Causes](https://www.transtats.bts.gov/ot_delay/OT_DelayCause1.asp), downloaded on 8 December 2026.
+- **Selection:** all carriers and all airports, January 2019 to December 2025.
+- **Size:** 161,415 rows; one row = one airline at one arrival airport in one month.
+- **Raw files:** `data/raw/`, kept exactly as downloaded.
+- **Columns, definitions and known issues:** [docs/data_dictionary.md](docs/data_dictionary.md).
