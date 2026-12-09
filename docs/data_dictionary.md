@@ -84,6 +84,26 @@ Found by profiling the raw file. The file itself is not changed; the rules are a
 - AA, AS, DL, HA and UA are named "... Network" in the file, but their numbers are the airline's own flights: American had 947 thousand arrivals in 2019. Regional partners such as Envoy Air and SkyWest are separate rows, so no flight is counted twice.
 - Six airlines stopped reporting during the period: Peninsula Airways (KS, last month October 2019), Trans States (AX) and Compass (CP, April 2020), ExpressJet (EV, September 2020), Empire (EM, January 2021) and Air Wisconsin (ZW, April 2025).
 
+## Clean tables in SQL Server (dw schema)
+
+Built by `sql/05_load_dw_tables.sql` from `raw.delay_cause` and checked by `sql/06_quality_checks.sql`.
+
+| Table | One row = | Key | Main columns | Rows |
+| --- | --- | --- | --- | --- |
+| `dw.fact_delay` | one airline at one airport in one month | `month_date` + `carrier` + `airport` | the 18 numeric columns of the source, plus `on_time_flights` | 161,121 |
+| `dw.dim_date` | one day, 2019-01-01 to 2025-12-31 | `calendar_date` | `year`, `quarter`, `month`, `month_name`, `month_short`, `year_month` | 2,557 |
+| `dw.dim_airline` | one airline | `carrier` | `airline_name` | 26 |
+| `dw.dim_airport` | one airport | `airport` | `airport_name`, `city`, `state`, `full_name` | 393 |
+
+Rules applied while loading:
+
+- Rows without numbers are removed (294 rows), and an empty `arr_del15` becomes 0 (243 rows).
+- `month_date` is the first day of the month. It links the monthly facts to the daily calendar.
+- `on_time_flights` is a computed column: `arr_flights − arr_del15 − arr_cancelled − arr_diverted`.
+- Airline and airport names are the latest names of each code. The word "Network" is removed from AA, AS, DL, HA and UA, because their numbers are the airlines' own flights.
+- `airport_name` from the source is split into `city`, `state` and the airport's own name; the source text is kept in `full_name`.
+- Counts and minutes are stored as whole numbers (INT), cause counts as DECIMAL(9,2).
+
 ## Targets file
 
 - **File:** `data/targets/airline_targets.xlsx`. Sheet `Targets` holds the Excel table `Targets`; sheet `About` explains the rule.
