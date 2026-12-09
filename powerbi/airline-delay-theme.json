@@ -1,0 +1,44 @@
+{
+  "name": "AIRLINE-DELAY-ANALYSIS",
+  "dataColors": [
+    "#00ACC1",
+    "#006064",
+    "#80DEEA",
+    "#78909C",
+    "#CFD8DC",
+    "#00838F",
+    "#4DD0E1",
+    "#37474F"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#000000",
+  "tableAccent": "#00ACC1",
+  "good": "#2E7D32",
+  "neutral": "#F9A825",
+  "bad": "#C62828",
+  "maximum": "#006064",
+  "center": "#4DD0E1",
+  "minimum": "#E0F7FA",
+  "textClasses": {
+    "callout": {
+      "fontSize": 28,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#000000"
+    },
+    "title": {
+      "fontSize": 12,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#000000"
+    },
+    "header": {
+      "fontSize": 12,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#000000"
+    },
+    "label": {
+      "fontSize": 10,
+      "fontFace": "Segoe UI",
+      "color": "#000000"
+    }
+  }
+}
