@@ -2,7 +2,7 @@
 
 Power BI analysis of US airline on-time performance and delay causes, built on official data from the Bureau of Transportation Statistics (BTS) with SQL Server as the data store.
 
-**Status:** complete. Report: [powerbi/AIRLINE-DELAY-ANALYSIS.pbix](powerbi/AIRLINE-DELAY-ANALYSIS.pbix) · PDF version: [docs/AIRLINE-DELAY-ANALYSIS-report.pdf](docs/AIRLINE-DELAY-ANALYSIS-report.pdf)
+**Status:** complete. Report: [powerbi/AIRLINE-DELAY-ANALYSIS.pbix](powerbi/AIRLINE-DELAY-ANALYSIS.pbix) · PDF version: [docs/AIRLINE-DELAY-ANALYSIS-report.pdf](docs/AIRLINE-DELAY-ANALYSIS-report.pdf) · Presentation: [docs/AIRLINE-DELAY-ANALYSIS-presentation.pptx](docs/AIRLINE-DELAY-ANALYSIS-presentation.pptx)
 
 ![Overview page of the report](images/overview.png)
 
@@ -111,7 +111,7 @@ AIRLINE-DELAY-ANALYSIS/
 ├── data/
 │   ├── raw/          BTS files as downloaded
 │   └── targets/      illustrative on-time targets (Excel)
-├── docs/             data dictionary, DAX measures, report as PDF
+├── docs/             data dictionary, DAX measures, report as PDF, presentation
 ├── images/           report screenshots and the model diagram
 ├── powerbi/          Power BI report and its theme
 └── sql/              database scripts 01–06
